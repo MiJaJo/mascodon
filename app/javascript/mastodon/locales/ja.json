@@ -1430,6 +1430,8 @@
   "status.detailed_status": "詳細な会話ビュー",
   "status.edit": "編集",
   "status.edited": "最終更新日 {date}",
+  "status.edited_badge": "編集済み",
+  "status.edited_hint": "編集履歴を表示",
   "status.embed": "埋め込みコードを取得",
   "status.favourite": "お気に入り",
   "status.filter": "この投稿をフィルターする",
