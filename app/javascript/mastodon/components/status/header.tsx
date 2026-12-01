@@ -16,9 +16,11 @@ import { Badge } from '../badge';
 import { DisplayName } from '../display_name';
 import { useAccountHandle } from '../display_name/default';
 import { RoleBadges } from '../display_name/role_badges';
+import { FormattedDateWrapper } from '../formatted_date';
 import { Icon } from '../icon';
 import { RelativeTimestamp } from '../relative_timestamp';
 import { Skeleton } from '../skeleton';
+import { Tooltip } from '../tooltip';
 
 import classes from './header.module.scss';
 import { accountStatusLinkProps, statusLink } from './utils';
@@ -30,14 +32,12 @@ interface StatusHeaderProps {
   >;
   className?: string;
   featured?: boolean;
-  showEditedBadge?: boolean;
 }
 
 export const StatusHeader: React.FC<StatusHeaderProps> = ({
   status,
   className,
   featured,
-  showEditedBadge = true,
 }) => {
   const account = status.account;
   const handle = useAccountHandle(account);
@@ -57,11 +57,7 @@ export const StatusHeader: React.FC<StatusHeaderProps> = ({
       </Link>
 
       <div className={classes.accountWrapper}>
-        <StatusHeaderAuthors
-          status={status}
-          handleId={handleId}
-          showEditedBadge={showEditedBadge}
-        />
+        <StatusHeaderAuthors status={status} handleId={handleId} />
 
         <p className={classes.handle}>
           <Link
@@ -94,12 +90,8 @@ export const StatusHeader: React.FC<StatusHeaderProps> = ({
 };
 
 export const StatusHeaderAuthors: React.FC<
-  Pick<StatusHeaderProps, 'status'> & {
-    className?: string;
-    handleId?: string;
-    showEditedBadge?: boolean;
-  }
-> = ({ status, className, handleId, showEditedBadge = false }) => {
+  Pick<StatusHeaderProps, 'status'> & { className?: string; handleId?: string }
+> = ({ status, className, handleId }) => {
   const currentAccountId = useCurrentAccountId();
   const firstMentionAccount = useAccount(
     status.mentions.find(({ id }) => id !== currentAccountId)?.id,
@@ -173,16 +165,32 @@ export const StatusHeaderAuthors: React.FC<
       >
         <RelativeTimestamp timestamp={status.created_at} />
       </Link>
-      {showEditedBadge && status.edited_at && (
-        <Badge
-          className={classes.editedBadge}
-          label={
+      {!!status.edited_at && (
+        <Tooltip
+          text={
             <FormattedMessage
-              id='status.edited_badge'
-              defaultMessage='Edited'
+              id='status.edited'
+              defaultMessage='Edited {date}'
+              values={{
+                date: (
+                  <FormattedDateWrapper
+                    value={status.edited_at}
+                    month='short'
+                    day='2-digit'
+                    hour='2-digit'
+                    minute='2-digit'
+                  />
+                ),
+              }}
             />
           }
-        />
+        >
+          {({ getTooltipProps }) => (
+            <span {...getTooltipProps()} className={classes.editedIndicator}>
+              *
+            </span>
+          )}
+        </Tooltip>
       )}
     </p>
   );

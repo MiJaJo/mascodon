@@ -209,11 +209,7 @@ export const Status: React.FC<StatusProps> = ({
           />
         )}
 
-        <StatusHeader
-          status={status}
-          featured={featured}
-          showEditedBadge={variant !== 'page'}
-        />
+        <StatusHeader status={status} featured={featured} />
 
         <div
           className={classNames(
@@ -275,7 +271,7 @@ export const Status: React.FC<StatusProps> = ({
           </div>
 
           {(variant === 'page' || (showActions && !isQuotedPost)) && (
-            <footer className={classes.footer}>
+            <footer>
               {showActions && !isQuotedPost && (
                 <StatusActionBar
                   statusId={status.id}

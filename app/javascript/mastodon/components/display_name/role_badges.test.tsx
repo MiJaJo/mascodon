@@ -109,7 +109,7 @@ describe('timeline role badges', () => {
     expect(screen.getByText('@testuser')).toBeTruthy();
   });
 
-  it('renders an edited badge outside the detailed status view', () => {
+  it('renders the upstream edited indicator for edited statuses', () => {
     const account = { ...accountFactoryState(), acct: 'testuser' };
     const { rerender } = render(
       <IntlProvider locale='en'>
@@ -128,27 +128,7 @@ describe('timeline role badges', () => {
       </IntlProvider>,
     );
 
-    expect(screen.getByText('Edited')).toBeTruthy();
-
-    rerender(
-      <IntlProvider locale='en'>
-        <MemoryRouter>
-          <StatusHeader
-            showEditedBadge={false}
-            status={{
-              id: '123',
-              account,
-              created_at: '2023-01-01T00:00:00.000Z',
-              edited_at: '2023-01-02T00:00:00.000Z',
-              visibility: 'public',
-              mentions: [],
-            }}
-          />
-        </MemoryRouter>
-      </IntlProvider>,
-    );
-
-    expect(screen.queryByText('Edited')).toBeNull();
+    expect(screen.getByText('*')).toBeTruthy();
 
     rerender(
       <IntlProvider locale='en'>
@@ -166,6 +146,6 @@ describe('timeline role badges', () => {
       </IntlProvider>,
     );
 
-    expect(screen.queryByText('Edited')).toBeNull();
+    expect(screen.queryByText('*')).toBeNull();
   });
 });
