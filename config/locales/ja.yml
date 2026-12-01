@@ -229,6 +229,7 @@ ja:
         destroy_account: アカウントデータを削除
         destroy_announcement: お知らせを削除
         destroy_canonical_email_block: メールアドレスブロックの削除
+        destroy_collection: コレクションを削除
         destroy_custom_emoji: カスタム絵文字を削除
         destroy_domain_allow: 連合許可を外す
         destroy_domain_block: ドメインブロックを削除
@@ -243,11 +244,11 @@ ja:
         disable_2fa_user: 二要素認証を無効化
         disable_custom_emoji: カスタム絵文字を無効化
         disable_relay: リレーの無効化
-        disable_sign_in_token_auth_user: ユーザのメールトークン認証を無効化
+        disable_sign_in_token_user: ユーザーのメールトークン認証を無効化
         disable_user: ユーザーを無効化
         enable_custom_emoji: カスタム絵文字を有効化
         enable_relay: リレーの有効化
-        enable_sign_in_token_auth_user: ユーザのメールトークン認証を有効化
+        enable_sign_in_token_user: ユーザーのメールトークン認証を有効化
         enable_user: ユーザーを有効化
         memorialize_account: 追悼アカウント化
         promote_user: ユーザーを昇格
@@ -255,6 +256,7 @@ ja:
         reject_appeal: 異議申立を却下
         reject_user: ユーザーを拒否
         remove_avatar_user: アイコンを削除
+        remove_header_user: ヘッダー画像を削除
         reopen_report: 未解決に戻す
         resend_user: 確認メールを再送信する
         reset_password_user: パスワードをリセット
@@ -268,6 +270,7 @@ ja:
         unsilence_account: アカウントのサイレンスを解除
         unsuspend_account: アカウントの停止を解除
         update_announcement: お知らせを更新
+        update_collection: コレクションを更新
         update_custom_emoji: カスタム絵文字を更新
         update_domain_block: ドメインブロックを更新
         update_ip_block: IPルールを更新
@@ -315,11 +318,11 @@ ja:
         disable_2fa_user_html: "%{name}さんが%{target}さんの二要素認証を無効化しました"
         disable_custom_emoji_html: "%{name}さんがカスタム絵文字 %{target}を無効化しました"
         disable_relay_html: "%{name} さんがリレー %{target} を無効にしました"
-        disable_sign_in_token_auth_user_html: "%{name} が %{target} のメールトークン認証を無効化しました"
+        disable_sign_in_token_user_html: "%{name} が %{target} のメールトークン認証を無効化しました"
         disable_user_html: "%{name}さんが%{target}さんのログインを無効化しました"
         enable_custom_emoji_html: "%{name}さんがカスタム絵文字 %{target}を有効化しました"
         enable_relay_html: "%{name} さんがリレー %{target} を有効にしました"
-        enable_sign_in_token_auth_user_html: "%{name} が %{target} のメールトークン認証を有効化しました"
+        enable_sign_in_token_user_html: "%{name} が %{target} のメールトークン認証を有効化しました"
         enable_user_html: "%{name}さんが%{target}さんのログインを有効化しました"
         listable_tag_html: "おすすめ可能"
         memorialize_account_html: "%{name}さんが%{target}さんを追悼アカウントページに登録しました"
@@ -331,6 +334,7 @@ ja:
         reject_appeal_html: "%{name}さんが%{target}からの異議申立を却下しました"
         reject_user_html: "%{name}さんが%{target}さんからの登録を拒否しました"
         remove_avatar_user_html: "%{name}さんが%{target}さんのアイコンを削除しました"
+        remove_header_user_html: "%{name}さんが%{target}さんのヘッダー画像を削除しました"
         reopen_report_html: "%{name}さんが通報 %{target}を未解決に戻しました"
         resend_user_html: "%{name} さんが %{target} の確認メールを再送信しました"
         reset_password_user_html: "%{name}さんが%{target}さんのパスワードをリセットしました"
@@ -716,6 +720,7 @@ ja:
         '31556952': 1年
         '86400': 1日
         '94670856': 3年
+      format_error: 完全なIPアドレスまたはCIDRブロックを入力してください。
       new:
         title: 新規IPルール
       no_ip_block_selected: 何も選択されていないためIPルールを変更しませんでした

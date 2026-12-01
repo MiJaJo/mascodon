@@ -30,7 +30,6 @@ ja:
           sensitive: このユーザーが添付したメディアを強制的に閲覧注意にする
           silence: ユーザーによる公開投稿を禁止し、フォローしていない人に投稿や通知が表示されないようにします。また、このアカウントに対するすべての通報をクローズします。
           suspend: このアカウントによるすべての活動を禁止し、コンテンツを削除します。この操作は30日以内であれば取り消しが可能です。また、このアカウントに対するすべての通報をクローズします。
-        warning_preset_html: 任意。<a href="%{path}">こちらから管理できます</a>
       announcement:
         all_day: 有効化すると、対象期間の箇所に日付だけが表示されます
         ends_at: オプションです。指定すると、お知らせの掲載はその日時で自動的に終了します
@@ -62,7 +61,6 @@ ja:
         setting_default_quote_policy_private: Mastodon で作成されたフォロワーのみの投稿は他人から引用できません。
         setting_default_quote_policy_unlisted: 誰かがあなたを引用すると、その投稿もトレンドから非表示になります。
         setting_default_sensitive: 閲覧注意状態のメディアはデフォルトでは内容が伏せられ、クリックして初めて閲覧できるようになります
-        setting_default_spoiler_field: 投稿フォームで内容の警告欄を常に開いた状態にします。テキストは投稿ごとに変更できます。
         setting_display_media_default: 閲覧注意に設定されたメディアを表示する前に警告します
         setting_display_media_hide_all: すべてのメディアを表示する前に警告します
         setting_display_media_show_all: 閲覧注意に設定されたメディアを含め、すべてのメディアを警告なしで表示します
@@ -255,7 +253,6 @@ ja:
         setting_default_privacy: 投稿の公開範囲
         setting_default_quote_policy: 引用できるユーザー
         setting_default_sensitive: メディアを常に閲覧注意としてマークする
-        setting_default_spoiler_field: デフォルトで内容の警告を使用
         setting_delete_modal: 投稿を削除する前に警告する
         setting_disable_hover_cards: マウスオーバーでプロフィールをポップアップしない
         setting_disable_swiping: スワイプでの切り替えを無効にする
