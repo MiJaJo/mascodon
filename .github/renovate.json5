@@ -25,6 +25,7 @@
     enabled: true,
     schedule: ['before 8am on monday'],
   },
+  ignorePresets: ['group:eslintMonorepo'],
   packageRules: [
     {
       // Disable lock file maintenance for bundler for now, as we do not yet pin gems to their exact versions
