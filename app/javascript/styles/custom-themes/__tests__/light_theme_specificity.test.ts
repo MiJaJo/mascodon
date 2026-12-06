@@ -76,6 +76,12 @@ describe('custom light theme specificity', () => {
 
         expect(usesPrimaryBackground).toBe(true);
       });
+
+      if (theme === 'blue') {
+        expect(css).not.toContain(
+          ':where(html[data-color-scheme=light]) .flash-message a, :where(html[data-color-scheme=light]) .flash-message.translation-prompt {\n  color: #fff;',
+        );
+      }
     },
     30_000,
   );
