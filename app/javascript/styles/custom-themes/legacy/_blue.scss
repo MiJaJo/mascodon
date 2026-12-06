@@ -575,7 +575,7 @@ $emojis-requiring-inversion: 'chains';
     body.admin,
     body.app-body,
     body.lighter {
-      background: darken($ui-primary-color, 15%);
+      background: var(--color-bg-desktop);
     }
 
     .reactions-bar__item:hover,

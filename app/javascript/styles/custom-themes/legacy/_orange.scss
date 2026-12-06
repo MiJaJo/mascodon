@@ -4,7 +4,7 @@
 // Compatibility variables from the legacy Mastodon stylesheet.
 $error-red: #df405a !default;
 $gold-star: #ca8f04 !default;
-$simple-background-color: #fff !default;
+$simple-background-color: var(--color-bg-primary) !default;
 $no-gap-breakpoint: 1175px !default;
 $mobile-breakpoint: 630px !default;
 
@@ -78,7 +78,7 @@ $lighter-text-color: $classic-base-color !default;
 $light-text-color: #444b5d;
 
 // Newly added colors
-$account-background-color: $white !default;
+$account-background-color: var(--color-bg-primary) !default;
 
 // Invert darkened and lightened colors
 @function darken($color, $amount) {
@@ -133,7 +133,7 @@ $emojis-requiring-inversion: 'chains';
     .column-inline-form,
     .error-column,
     .regeneration-indicator {
-      background: darken($ui-base-color, 15%);
+      background: var(--color-bg-primary);
       border: 1px solid $ui-base-color;
       border-top: 0;
     }
@@ -203,7 +203,7 @@ $emojis-requiring-inversion: 'chains';
       &:active,
       &:focus {
         color: $ui-highlight-color;
-        background: $white;
+        background: var(--color-bg-primary);
       }
     }
 
@@ -401,7 +401,7 @@ $emojis-requiring-inversion: 'chains';
 
     .detailed-status,
     .detailed-status__action-bar {
-      background: darken($ui-base-color, 15%);
+      background: var(--color-bg-primary);
     }
 
     // Change the background colors of status__content__spoiler-link
@@ -431,16 +431,16 @@ $emojis-requiring-inversion: 'chains';
 
     // Change the colors used in the dropdown menu
     .dropdown-menu {
-      background: $white;
+      background: var(--color-bg-primary);
 
       &__arrow::before {
-        background-color: $white;
+        background-color: var(--color-bg-primary);
       }
 
       &__item {
         a,
         button {
-          background: $white;
+          background: var(--color-bg-primary);
         }
       }
     }
@@ -517,7 +517,7 @@ $emojis-requiring-inversion: 'chains';
     .picture-in-picture__header,
     .picture-in-picture__footer,
     .reactions-bar__item {
-      background: $white;
+      background: var(--color-bg-primary);
       border: 1px solid $ui-base-color;
     }
 
@@ -629,16 +629,16 @@ $emojis-requiring-inversion: 'chains';
     }
 
     .display-case__case {
-      background: $white;
+      background: var(--color-bg-primary);
     }
 
     .embed-modal .embed-modal__container .embed-modal__html {
-      background: $white;
+      background: var(--color-bg-primary);
       border: 1px solid $ui-base-color;
 
       &:focus {
         border-color: lighten($ui-base-color, 12%);
-        background: $white;
+        background: var(--color-bg-primary);
       }
     }
 
@@ -710,7 +710,7 @@ $emojis-requiring-inversion: 'chains';
     }
 
     .picture-in-picture-placeholder {
-      background: $white;
+      background: var(--color-bg-primary);
       border-color: $ui-base-color;
       color: $ui-base-color;
     }

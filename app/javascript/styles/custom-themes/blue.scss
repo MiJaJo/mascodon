@@ -5,3 +5,4 @@
 @use 'legacy/blue' as legacy;
 
 @include legacy.styles;
+@include accent-theme.themed-light-backgrounds;

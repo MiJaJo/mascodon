@@ -6,3 +6,4 @@
 @use 'legacy/beige' as legacy;
 
 @include legacy.styles;
+@include accent-theme.themed-light-backgrounds;
