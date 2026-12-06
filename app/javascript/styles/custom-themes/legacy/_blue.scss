@@ -96,7 +96,7 @@ $emojis-requiring-inversion: 'chains';
 }
 
 @mixin styles {
-  html[data-color-scheme='light'] {
+  :where(html[data-color-scheme='light']) {
     // Notes!
     // Sass color functions, "darken" and "lighten" are automatically replaced.
 

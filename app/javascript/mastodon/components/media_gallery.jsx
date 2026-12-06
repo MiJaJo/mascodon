@@ -94,10 +94,6 @@ class Item extends PureComponent {
 
     let badges = [], thumbnail;
 
-    const smallWidth = attachment.getIn(['meta', 'small', 'width']);
-    const smallHeight = attachment.getIn(['meta', 'small', 'height']);
-    const itemStyle = attachment.get('type') === 'image' && smallWidth && smallHeight ? { aspectRatio: `${smallWidth} / ${smallHeight}` } : undefined;
-
     let width  = 50;
     let height = 100;
 
@@ -192,7 +188,7 @@ class Item extends PureComponent {
     }
 
     return (
-      <div className={classNames('media-gallery__item', { standalone, 'media-gallery__item--error': this.state.error, 'media-gallery__item--tall': height === 100, 'media-gallery__item--wide': width === 100 })} key={attachment.get('id')} style={itemStyle}>
+      <div className={classNames('media-gallery__item', { standalone, 'media-gallery__item--error': this.state.error, 'media-gallery__item--tall': height === 100, 'media-gallery__item--wide': width === 100 })} key={attachment.get('id')}>
         <Blurhash
           hash={attachment.get('blurhash')}
           dummy={!useBlurhash}

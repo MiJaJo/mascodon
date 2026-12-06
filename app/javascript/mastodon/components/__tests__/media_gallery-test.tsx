@@ -9,6 +9,40 @@ vi.mock('mastodon/features/video', () => ({
   formatTime: vi.fn(),
 }));
 
+describe('<MediaGallery /> layout', () => {
+  it('does not constrain multi-image items to their image aspect ratios', () => {
+    const media = fromJS([
+      {
+        id: '123',
+        type: 'image',
+        url: 'https://example.com/image-1.png',
+        preview_url: 'https://example.com/preview-1.png',
+        meta: { small: { width: 529, height: 435 } },
+      },
+      {
+        id: '456',
+        type: 'image',
+        url: 'https://example.com/image-2.png',
+        preview_url: 'https://example.com/preview-2.png',
+        meta: { small: { width: 522, height: 442 } },
+      },
+    ]);
+
+    const { container } = render(
+      <MediaGallery media={media} height={200} visible onOpenMedia={vi.fn()} />,
+    );
+
+    const gallery = container.querySelector('.media-gallery--layout-2');
+    const items = container.querySelectorAll('.media-gallery__item--tall');
+
+    expect(gallery).not.toBeNull();
+    expect(items).toHaveLength(2);
+    items.forEach((item) => {
+      expect(item.getAttribute('style')).toBeNull();
+    });
+  });
+});
+
 describe('<MediaGallery /> visibility controls', () => {
   const media = fromJS([
     {
