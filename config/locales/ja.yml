@@ -560,6 +560,9 @@ ja:
       compliance_settings:
         privacy_policy:
           title: プライバシーポリシー
+      index:
+        lead: このサーバー上の指定されたアカウントの投稿を、訪問者がメールで受け取れるようにします。
+        title: メールニュースレター
     export_domain_allows:
       new:
         title: ドメイン許可をインポート
@@ -861,8 +864,8 @@ ja:
         administrator_description: この権限を持つユーザーはすべての権限をバイパスします
         delete_user_data: ユーザーデータの削除
         delete_user_data_description: ユーザーは、遅滞なく他のユーザーのデータを削除することができます
-        invite_bypass_approval: 招待時に審査を回避
-        invite_bypass_approval_description: この権限を持つユーザーが招待した人は、モデレーション承認を回避できます。
+        invite_bypass_approval: 招待したユーザーの登録承認を省略する
+        invite_bypass_approval_description: この権限を持つユーザーに招待された人は、モデレーターの承認を待たずに登録できます
         invite_users: ユーザーを招待
         invite_users_description: ユーザーが新しい人を招待できるようにします
         manage_announcements: お知らせの管理
@@ -919,118 +922,17 @@ ja:
       translations: 翻訳
       translations_explanation: オプションとしてルールに翻訳を追加できます。翻訳されたバージョンがない場合、デフォルトの値が表示されます。表示される翻訳がデフォルトの値と対応していることを常に確認しておいてください。
     server_checks:
-      categories:
-        completed:
-          title: "完了"
-        critical:
-          title: "重大"
-        error:
-          title: "エラー"
-        ignored:
-          title: "無視"
-        suggestion:
-          title: "提案"
-        unprocessed:
-          title: "未処理"
-        warning:
-          title: "警告"
       checks:
-        database_schema:
-          error:
-            title: "データベーススキーマの確認中にエラーが発生しました"
-          ok:
-            title: "未実行のデータベースマイグレーションはありません"
-          pending:
-            lead_html: "アプリケーションが正常に動作するよう、マイグレーションを実行してください"
-            title: "未実行のデータベースマイグレーションがあります"
-          running:
-            title: "サーバーがデータベーススキーマを確認しています"
-          unprocessed:
-            title: "サーバーはまだデータベーススキーマを確認していません"
         elastic_search:
-          error:
-            title: "Elasticsearchの設定確認中にエラーが発生しました"
           ok:
-            title: "Elasticsearchは問題なく設定されています"
-          pending:
-            lead:
-              analysis_index_mismatch_html: "Elasticsearchインデックスのアナライザー設定が古くなっています。<code>tootctl search deploy --only-mapping --only=%{mismatched_specifications_indexes_str}</code>を実行してください"
-              cluster_health_red_html: "Elasticsearchクラスターが正常ではなく（赤）、検索機能を利用できません"
-              cluster_health_yellow_html: "Elasticsearchクラスターが正常ではありません（黄）。原因を調査してください"
-              index_mismatch_html: "Elasticsearchのインデックスマッピングが古くなっています。<code>tootctl search deploy --only=%{mismatched_indexes_str}</code>を実行してください"
-              preset_html: "Elasticsearchクラスターに複数のノードがありますが、Mastodonはそれらを使用するように設定されていません"
-              preset_single_node_html: "Elasticsearchクラスターのノードは1つだけです。<code>ES_PRESET</code>を<code>single_node_cluster</code>に設定してください"
-              reset_chewy_html: "設定変更によりElasticsearchのシステムインデックスが古くなっています。<code>tootctl search deploy --reset-chewy</code>を実行して更新してください"
-              running_check_html: "Elasticsearchに接続できません。実行中であることを確認するか、全文検索を無効にしてください"
-              version_check_html: "Elasticsearch %{running_version}が実行されていますが、%{required_version}が必要です"
-            title: "Elasticsearchに問題があります"
-          running:
-            title: "サーバーがElasticsearchの設定を確認しています"
-          unprocessed:
-            title: "サーバーはまだElasticsearchの設定を確認していません"
-        media_privacy:
-          error:
-            title: "サーバーのメディアのプライバシー確認中にエラーが発生しました"
-          ok:
-            title: "サーバーのメディアのプライバシーは保護されています"
-          pending:
-            lead:
-              upload_check_privacy_error_html: "ウェブサーバーの設定に誤りがあります"
-              upload_check_privacy_error_object_storage_html: "オブジェクトストレージの設定に誤りがあります"
-            title: "ユーザーのプライバシーが危険にさらされています"
-          running:
-            title: "サーバーがプライバシーの状態を確認しています"
-          unprocessed:
-            title: "サーバーはまだプライバシーの状態を確認していません"
+            title: Elasticsearchは問題なく設定されています
         rules:
-          error:
-            title: "サーバーのルール確認中にエラーが発生しました"
-          ok:
-            title: "サーバーのルールが設定されています"
           pending:
-            lead_html: "サーバーに公開されたルールがありません。明確なルールはモデレーションを助け、利用者の指針になります"
-            title: "サーバーのルールを設定"
-          running:
-            title: "サーバーがルールを確認しています"
-          unprocessed:
-            title: "サーバーはまだルールの有無を確認していません"
+            lead_html: サーバーのルールが設定されていません。分かりやすいルールを設定することで、モデレーションの助けとなり、ユーザーとして期待されることを明確にすることができます
         sidekiq_process:
-          error:
-            title: "Sidekiqの設定確認中にエラーが発生しました"
           ok:
-            title: "Sidekiqは問題なく設定されています"
-          pending:
-            lead_html: "%{missing_queues_str}キューのSidekiqプロセスが実行されていません"
-            title: "Sidekiqの設定を確認してください"
-          running:
-            title: "サーバーがSidekiqの設定を確認しています"
-          unprocessed:
-            title: "サーバーはまだSidekiqの設定を確認していません"
-        software_version:
-          error:
-            title: "ソフトウェアの更新確認中にエラーが発生しました"
-          ok:
-            title: "Mastodonは最新です"
-          pending:
-            lead:
-              patch_html: "不具合を修正するMastodonの更新が利用可能です"
-              regular_html: "新しいバージョンのMastodonが利用可能です"
-              urgent_html: "重要なMastodonの更新が利用可能です。できるだけ早く更新してください"
-            title: "Mastodonを更新"
-          running:
-            title: "サーバーがソフトウェアの更新を確認しています"
-          unprocessed:
-            title: "サーバーはまだソフトウェアの更新を確認していません"
-      ignore:
-        label: "無視"
-      lead: "サーバーの安全性、快適さ、効率を保つための推奨事項です。"
-      recommendations:
-        title: "推奨事項"
-      restore:
-        label: "復元"
-      setup:
-        label: "設定"
-      title: "サーバーの状態"
+            title: Sidekiqは問題なく設定されています
+      title: サーバー診断
     settings:
       about:
         manage_rules: サーバーのルールを管理
@@ -1055,6 +957,8 @@ ja:
         danger_zone: 危険な操作
         preamble: ユーザーが生成したコンテンツがどのように Mastodon に保存されるかを管理します。
         title: コンテンツの保持
+      crawlers:
+        title: クローラー設定
       default_noindex:
         desc_html: この設定を自分で変更していない全ユーザーに影響します
         title: デフォルトで検索エンジンによるインデックスを拒否する
@@ -1071,7 +975,14 @@ ja:
         disabled: 誰にも許可しない
         users: ログイン済みローカルユーザーのみ許可
       external:
+        directory: サーバーディレクトリ
+        opt_in_server_directory:
+          title: サーバーディレクトリへの掲載を許可する
+        opt_in_server_recommendation:
+          title: おすすめサーバーの候補に含める
         privacy: プライバシー
+        publish_statistics: 統計情報の公開
+        title: 外部公開
       feed_access:
         modes:
           authenticated: ログイン済みユーザーのみ
@@ -1100,17 +1011,13 @@ ja:
         warning_hint: モデレーションチームがスパムや悪意のある登録を迅速に処理できる自信がない限り、サインアップを承認制にすることをお勧めします。
       security:
         authorized_fetch: 連合サーバーによる署名なしでの情報取得を拒否する
-        authorized_fetch_hints:
-          actors: "プロフィールに認証を必須にすると、各ローカルアカウントをどのサーバーが発見したかを追跡でき、アカウントの削除をサーバーに通知する際の不要なリクエストを大幅に減らせます。一方、この追跡とリバースプロキシがレスポンスをキャッシュできないことにより、プロフィールの配信性能がわずかに低下します。また、一部の連合サービスとの互換性に問題が生じる場合があります。"
-          all: "プロフィールに認証を必須にする場合の利点と欠点に加え、連合サーバーからのすべてのリクエストに認証を必須にすると、ユーザーおよびサーバー単位のブロックをより厳格に適用できますが、ほとんどのリクエストをキャッシュできなくなります。また、返信の転送が無効になるため、返信が届く範囲も狭くなります。"
-          none: "必須の場合にのみ認証を要求すると、リバースプロキシがより多くのリクエストをキャッシュできます。このオプションは将来削除される可能性があります。他のオプションで問題が発生する場合にのみ使用してください。"
+        authorized_fetch_hint: 外部サーバーがこのサーバーからコンテンツを取得する際に、どの条件で認証を求めるかを設定します。
         authorized_fetch_modes:
-          actors: "プロフィールと非公開コンテンツ"
-          all: "すべてのリクエスト"
-          none: "非公開コンテンツのみ"
+          actors: プロフィールと非公開コンテンツの取得時
+          all: すべてのリクエストで
+          none: 非公開コンテンツの取得時のみ
         authorized_fetch_overridden_hint: この設定は環境変数で指定されているため、ここでは変更できません。
         federation_authentication: 連合に署名を必須にする
-        authorized_fetch_hint: ほかの連合サーバーから受け付けるリクエストに署名を必須にすることで、ユーザーによるブロックおよびドメインブロック両方の効果をより強力にします。ただし連合の処理コストが増えてパフォーマンス面で不利になるほか、このサーバーから送られた反応が届く範囲が狭まったり、連合における互換性の問題を招く可能性もあります。また、この機能は公開投稿やプロフィールへのアクセスをブロックした相手から完全に遮断できるものではありません。
       title: サーバー設定
     site_uploads:
       delete: ファイルを削除
@@ -2043,7 +1950,7 @@ ja:
     administration_emails: 管理にかかわるメール通知
     email_events: メールによる通知
     email_events_hint: '受信する通知を選択:'
-    moderation_emails: "モデレーションのメール通知"
+    moderation_emails: モデレーションにかかわるメール通知
   number:
     human:
       decimal_units:

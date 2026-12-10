@@ -99,7 +99,7 @@ class PostStatusService < BaseService
 
     text
       .gsub(/ (?=:[^:\s]+:)/, "\u200B")
-      .gsub(/(:[^:\s]+:) /) { |match| "#{Regexp.last_match(1)}\u200B" }
+      .gsub(/(:[^:\s]+:) /) { "#{Regexp.last_match(1)}\u200B" }
   end
 
   def process_status!
