@@ -99,20 +99,6 @@ export const LinkCardAuthors: React.FC<Pick<CardShape, 'authors'>> = ({
   );
 };
 
-const LinkCardImage: React.FC<{ card: CardShape }> = ({ card }) => {
-  const [loaded, { onTrue: onLoad }] = useToggle();
-  if (!card.image) {
-    return null;
-  }
-
-  return (
-    <>
-      <img src={card.image} alt={card.image_description} onLoad={onLoad} />
-      {!loaded && card.blurhash && <Blurhash hash={card.blurhash} />}
-    </>
-  );
-};
-
 const LinkCardAuthor: React.FC<{ authorId?: string }> = ({ authorId }) => {
   const author = useAccount(authorId);
 
@@ -149,7 +135,10 @@ const LinkEmbedCard: React.FC<{
           <Blurhash hash={card.blurhash} dummy={!useBlurhash} />
 
           {!status.hidden && (
-            <div data-interactive-post-content='true'>
+            <div
+              data-interactive-post-content='true'
+              className={classes.cardMediaSpoilerButton}
+            >
               <Button size='sm' variant='solid' onClick={onShow}>
                 <FormattedMessage
                   id='content_warning.media.show_short'
@@ -169,5 +158,19 @@ const LinkEmbedCard: React.FC<{
     <div className={`${classes.cardMedia} ${classes.linkCard}`}>
       <MediaCard key={`${status.id}-${status.edited_at}`} card={card} />
     </div>
+  );
+};
+
+const LinkCardImage: React.FC<{ card: CardShape }> = ({ card }) => {
+  const [loaded, { onTrue: onLoad }] = useToggle();
+  if (!card.image) {
+    return null;
+  }
+
+  return (
+    <>
+      <img src={card.image} alt={card.image_description} onLoad={onLoad} />
+      {!loaded && card.blurhash && <Blurhash hash={card.blurhash} />}
+    </>
   );
 };
